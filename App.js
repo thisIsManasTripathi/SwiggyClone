@@ -1,19 +1,38 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import auth from "@react-native-firebase/auth";
+import { NavigationContainer } from "@react-navigation/native";
+import { StyleSheet } from "react-native";
+
+import AuthStack from "./navigation/AuthStack";
+import AppStack from "./navigation/AppStack";
+
+console.log(auth().currentUser)
 
 export default function App() {
+
+  const [user, setUser] = useState(null)
+  const [loading, setLoading] = useState(true)
+
+
   useEffect(() => {
-    console.log("Firebase initialized");
-    console.log(auth());
+    const unsubscribe = auth().onAuthStateChanged((firebaseUser) => {
+      console.log("AUTH CHANGED", firebaseUser);
+      setUser(firebaseUser);
+      setLoading(false)
+    })
+
+    return unsubscribe
   }, []);
 
+  console.log("USER STATE =", user);
+  console.log("LOADING =", loading);
+
+  if (loading) return null
+
   return (
-    <View style={styles.container}>
-      <Text style={{color:"#fff"}}>Wassup Dawgg!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer>
+      {user ? <AppStack /> : <AuthStack />}
+    </NavigationContainer>
   );
 }
 

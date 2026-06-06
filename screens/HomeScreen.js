@@ -2,9 +2,17 @@ import React, { useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { use } from 'react';
 import { StyleSheet, Text, View, TextInput, FlatList, Pressable, Image } from 'react-native';
+import { GoogleSignin } from '@react-native-google-signin/google-signin';
+import auth from '@react-native-firebase/auth';
 
 
 export default function HomeScreen() {
+
+  const handleLogout = async () => {
+    await GoogleSignin.signOut();
+    await auth().signOut();
+  };
+
   const [text, setText] = useState('');
   const categories = [
     {
@@ -73,11 +81,11 @@ export default function HomeScreen() {
     <View style={styles.super}>
       <View style={styles.topBar}>
         <View style={styles.greetingBox}>
-          <Text style={styles.greetingText}>Hello, Sir Vivian Richards!👋🏻</Text>
+          <Text style={styles.greetingText}>Hello, {auth().currentUser.displayName}!👋🏻</Text>
           <Text style={styles.lameLine}>What are you craving today?</Text>
         </View>
         <View style={styles.profileBox}>
-          <Image style={styles.profilePic} source={require('./assets/profile-pic.png')} />
+          <Image style={styles.profilePic} source={{uri:auth().currentUser.photoURL}} />
         </View>
       </View>
       <View>
@@ -115,7 +123,9 @@ export default function HomeScreen() {
                 alignItems: 'center',
                 marginBlock: 5
                 // height: 100
-              }}>
+              }} 
+              onPress={handleLogout}
+              >
               <Text>
                 {item.icon}
               </Text>
@@ -129,7 +139,7 @@ export default function HomeScreen() {
       </View>
       <FlatList
         data={foodItems}
-        style={{marginTop: 20, borderRadius:20}}
+        style={{ marginTop: 20, borderRadius: 20 }}
         renderItem={({ item }) => (
           <View style={{
             backgroundColor: "#fff",
@@ -149,10 +159,10 @@ export default function HomeScreen() {
           }}>
 
             <View>
-              <Image source={{ uri: item.image }} style={{width: 150, height: 150, borderRadius: 20, borderTopRightRadius:0, borderBottomRightRadius:0}} />
+              <Image source={{ uri: item.image }} style={{ width: 150, height: 150, borderRadius: 20, borderTopRightRadius: 0, borderBottomRightRadius: 0 }} />
             </View>
-            <View style={{padding: 12, flexShrink:1, gap: 3}}>
-              <Text style={{fontSize:18, fontWeight:700}}>{item.name}</Text>
+            <View style={{ padding: 12, flexShrink: 1, gap: 3 }}>
+              <Text style={{ fontSize: 18, fontWeight: 700 }}>{item.name}</Text>
               <Text style={{}}>{item.description}</Text>
               <View style={{ flexDirection: "row" }}>
                 <Text>⭐️ {item.rating}</Text>

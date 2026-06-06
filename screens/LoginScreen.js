@@ -4,6 +4,7 @@ import {
   Text,
   TouchableOpacity,
   StyleSheet,
+  Image
 } from "react-native";
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import auth from '@react-native-firebase/auth';
@@ -18,47 +19,64 @@ GoogleSignin.configure({
 
 export default function LoginScreen({ onLogin }) {
 
-const handleGoogleLogin = async () => {
-  try {
-    await GoogleSignin.hasPlayServices();
+  const handleGoogleLogin = async () => {
+    try {
+      await GoogleSignin.hasPlayServices();
 
-    await GoogleSignin.signOut();
+      await GoogleSignin.signOut();
 
-    const signInResult = await GoogleSignin.signIn();
+      const signInResult = await GoogleSignin.signIn();
 
-    console.log("Google Result:", signInResult);
+      console.log("Google Result:", signInResult);
 
-    const idToken = signInResult.data?.idToken;
+      const idToken = signInResult.data?.idToken;
 
-    if (!idToken) {
-      throw new Error("No ID Token received");
-    }
+      if (!idToken) {
+        throw new Error("No ID Token received");
+      }
 
-    const googleCredential =
-      auth.GoogleAuthProvider.credential(idToken);
+      const googleCredential =
+        auth.GoogleAuthProvider.credential(idToken);
 
-    const userCredential =
-      await auth().signInWithCredential(
-        googleCredential
+      const userCredential =
+        await auth().signInWithCredential(
+          googleCredential
+        );
+
+      console.log(
+        "Firebase User:",
+        userCredential.user
       );
 
-    console.log(
-      "Firebase User:",
-      userCredential.user
-    );
-
-  } catch (error) {
-    console.log(error);
-  }
-};
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Swiggy Clone</Text>
 
-      <TouchableOpacity onPress={handleGoogleLogin}>
-        <Text>Sign In With Google</Text>
-      </TouchableOpacity>
+      <Text style={styles.title}>
+        {`One app for food,\ngrocery, dining\nand more in mins!`}
+      </Text>
+
+      <Image 
+        style={{
+          width: 300,
+          height: 250
+        }} 
+        source={require("../assets/login_screen_poster.png")}
+      />
+      <View style={styles.loginContainer}>
+        <TouchableOpacity style={styles.button} onPress={handleGoogleLogin}>
+          <Text style={styles.buttonText}>Sign In With Google</Text>
+        </TouchableOpacity>
+
+        <Text>
+          By tapping, I accept the Privacy Policy and Terms of Use
+        </Text>
+
+      </View>
     </View>
   );
 }
@@ -68,17 +86,30 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    padding: 20,
+    // padding: 20,
+    backgroundColor: "#fc4b00"
+
   },
 
   title: {
+    color: "white",
     fontSize: 32,
     fontWeight: "bold",
-    marginBottom: 30,
+    marginTop: 70,
+
+  },
+
+  // posterImg: {
+  //   width: 80
+  // },
+
+  loginContainer: {
+    backgroundColor: "#fff",
+    height: "60%",
   },
 
   button: {
-    backgroundColor: "#4285F4",
+    backgroundColor: "#fc4b00",
     paddingHorizontal: 20,
     paddingVertical: 12,
     borderRadius: 10,
