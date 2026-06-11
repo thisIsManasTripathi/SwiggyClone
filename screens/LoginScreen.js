@@ -7,7 +7,7 @@ import {
   Image
 } from "react-native";
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
-import auth from '@react-native-firebase/auth';
+import auth, { connectAuthEmulator } from '@react-native-firebase/auth';
 
 GoogleSignin.configure({
   webClientId:
@@ -106,6 +106,8 @@ const styles = StyleSheet.create({
   loginContainer: {
     backgroundColor: "#fff",
     height: "60%",
+    justifyContent: "space-evenly",
+    alignItems: "center"
   },
 
   button: {
@@ -113,6 +115,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingVertical: 12,
     borderRadius: 10,
+    width: "50%"
   },
 
   buttonText: {
