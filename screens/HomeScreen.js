@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { use } from 'react';
 import { StyleSheet, Text, View, TextInput, FlatList, Pressable, Image } from 'react-native';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import auth from '@react-native-firebase/auth';
 import { restaurants } from '../db/restaurants';
@@ -102,8 +103,11 @@ export default function HomeScreen({ navigation }) {
             <View style={{ padding: 12, flexShrink: 1, gap: 3 }}>
               <Text style={{ fontSize: 16, fontWeight: 900 }}>{item.name}</Text>
               {/* <Text style={{}}>{item.}</Text> */}
-              <View style={{ flexDirection: "row" }}>
-                <Text style={{ color: "gray", fontSize: 13, fontWeight: "condensedBold" }}>⭐️ {item.rating} • </Text>
+              <View style={{ flexDirection: "row", alignItems:"center" }}>
+                <View style={styles.starContainer}>
+                  <MaterialCommunityIcons name="star" size={15} color="#fff" />
+                </View>
+                <Text style={{ color: "gray", fontSize: 13, fontWeight: "condensedBold" }}> {item.rating} • </Text>
                 <Text style={{ color: "gray", fontSize: 13, fontWeight: "condensedBold" }}>{item.address}</Text>
               </View>
               <Text style={{ color: "gray", fontSize: 13, fontWeight: "condensedBold" }}>{item.description}</Text>
@@ -205,5 +209,13 @@ const styles = StyleSheet.create({
   cardPressed: {
     opacity: 0.5,
   },
+  starContainer: { 
+    backgroundColor: "#116649",
+    width:16,
+    height:16,
+    borderRadius:10,
+    justifyContent:"center",
+    alignItems:"center"
+  }
 
 });
