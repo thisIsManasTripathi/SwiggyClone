@@ -51,9 +51,9 @@ export default function HomeScreen({ navigation }) {
           <Image style={styles.profilePic} source={{ uri: auth().currentUser.photoURL }} />
         </View>
       </View>
-      <View>
-        <TextInput style={styles.searchBar} />
-      </View>
+      <Pressable onPress={()=>{navigation.navigate("Search")}}>
+        <Text style={styles.searchBar}>Search for your favorite Dishes and Restaurants</Text>
+      </Pressable>
       <View style={styles.popularCategoryBox}>
         <View style={{ flexDirection: "row", justifyContent: 'space-between', marginBottom: 10 }}>
           <Text style={{ fontWeight: 700 }}>🔥 Popular Categories</Text>
@@ -111,7 +111,6 @@ export default function HomeScreen({ navigation }) {
                 <Text style={{ color: "gray", fontSize: 13, fontWeight: "condensedBold" }}>{item.address}</Text>
               </View>
               <Text style={{ color: "gray", fontSize: 13, fontWeight: "condensedBold" }}>{item.description}</Text>
-
             </View>
           </Pressable>
         )}
@@ -123,19 +122,20 @@ export default function HomeScreen({ navigation }) {
 const styles = StyleSheet.create({
   super: {
     flex: 1,
-    backgroundColor: '#f8f8f8',
+    backgroundColor: '#f9f9f9',
     // backgroundColor: '#121314',
     padding: 20
   },
   topBar: {
+    width:"100%",
     flexDirection: 'row',
     justifyContent: 'space-between',
     gap: 40,
-    marginBottom: 40,
-    marginTop: 10
+    marginBottom: 10,
+    marginTop: 10,
   },
   greetingBox: {
-
+    marginBottom:20
   },
   greetingText: {
     color: '#000',
@@ -164,8 +164,10 @@ const styles = StyleSheet.create({
     backgroundColor: "#fff",
     borderRadius: 10,
     // fontSize: 20,
-    color: '#000',
-    marginBottom: 25
+    color: '#6f6f6f',
+    marginBottom: 25,
+    padding:15,
+    fontSize:12
   },
   popularCategoryBox: {
 
