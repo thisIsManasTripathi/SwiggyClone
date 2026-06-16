@@ -6,8 +6,14 @@ import {
   StyleSheet,
   Image
 } from "react-native";
+import { LogBox } from "react-native";
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import auth, { connectAuthEmulator } from '@react-native-firebase/auth';
+
+LogBox.ignoreLogs([
+  "This method is deprecated",
+]);
+// console.log(auth().currentUser.email)
 
 GoogleSignin.configure({
   webClientId:
@@ -17,7 +23,7 @@ GoogleSignin.configure({
 
 
 
-export default function LoginScreen({ onLogin }) {
+export default function LoginScreen() {
 
   const handleGoogleLogin = async () => {
     try {
@@ -27,7 +33,7 @@ export default function LoginScreen({ onLogin }) {
 
       const signInResult = await GoogleSignin.signIn();
 
-      console.log("Google Result:", signInResult);
+      // console.log("Google Result:", signInResult);
 
       const idToken = signInResult.data?.idToken;
 
@@ -43,10 +49,10 @@ export default function LoginScreen({ onLogin }) {
           googleCredential
         );
 
-      console.log(
-        "Firebase User:",
-        userCredential.user
-      );
+      // console.log(
+      //   "Firebase User:",
+      //   userCredential.user
+      // );
 
     } catch (error) {
       console.log(error);
@@ -71,10 +77,10 @@ export default function LoginScreen({ onLogin }) {
         <TouchableOpacity style={styles.button} onPress={handleGoogleLogin}>
           <Text style={styles.buttonText}>Sign In With Google</Text>
         </TouchableOpacity>
-
+{/* 
         <Text>
           By tapping, I accept the Privacy Policy and Terms of Use
-        </Text>
+        </Text> */}
 
       </View>
     </View>
@@ -105,9 +111,11 @@ const styles = StyleSheet.create({
 
   loginContainer: {
     backgroundColor: "#fff",
-    height: "60%",
+    width: "100%",
+    height: "20%",
     justifyContent: "space-evenly",
-    alignItems: "center"
+    alignItems: "center",
+    borderRadius: 50
   },
 
   button: {
@@ -122,5 +130,6 @@ const styles = StyleSheet.create({
     color: "white",
     fontSize: 16,
     fontWeight: "600",
+    textAlign: "center"
   },
 });

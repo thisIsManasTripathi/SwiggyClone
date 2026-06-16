@@ -43,7 +43,7 @@ export default function SearchScreen({ navigation }) {
                     <Pressable onPress={() => { navigation.goBack() }}><MaterialCommunityIcons name="arrow-left" size={30} color="#676a6d" style={{marginRight:50}}/></Pressable>
                     <Text>Search for dishes and restaurants</Text>
                 </View>
-                <TextInput style={styles.searchBar} placeholder={"Try \'Lawdenyam Bhojyam\'"} onChangeText={newText => { setSearchQuery(newText) }} placeholderTextColor={"#3f3f3f"} />
+                <TextInput style={styles.searchBar} placeholder={"Try \'Something\'"} onChangeText={newText => { setSearchQuery(newText) }} placeholderTextColor={"#3f3f3f"} />
             </View>
             <View style={styles.resultBox}>
                 {/* {searchQuery ? <Text>"Hello ji"</Text> : null} */}

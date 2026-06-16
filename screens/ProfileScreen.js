@@ -1,0 +1,75 @@
+import React, { useState } from 'react';
+import { StyleSheet, Text, View, TextInput, FlatList, Pressable, Image } from 'react-native';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import { GoogleSignin } from '@react-native-google-signin/google-signin';
+import auth from '@react-native-firebase/auth';
+
+
+export default function ProfileScreen({ navigation }) {
+
+    const handleLogout = async () => {
+        await GoogleSignin.signOut();
+        await auth().signOut();
+    };
+
+    return (
+        <View style={styles.super}>
+
+            <View style={styles.profileBox}>
+                <Image style={styles.profilePic} source={{ uri: auth().currentUser.photoURL }} />
+
+                <View style={styles.detailBox}>
+                    <Text style={{ color: "#ffffffa4", fontSize: 18 }}>{auth().currentUser.displayName}</Text>
+                    {/* <Text style={{ color: "#ffffff8b", fontSize: 16 }}>{auth().currentUser.email}</Text> */}
+                </View>
+            </View>
+            <View style={styles.body}>
+                <Pressable style={styles.logOutBtn} onPress={handleLogout}>
+                    <Text style={styles.buttonText}>Log Out</Text>
+                </Pressable>
+            </View>
+        </View>
+    )
+}
+const styles = StyleSheet.create({
+    super: {
+        flex: 1,
+    },
+    profileBox: {
+        backgroundColor: "#000",
+        alignItems: "center",
+        marginBottom: 25,
+        borderRadius: 30,
+        paddingVertical: 40,
+        justifyContent: "center"
+    },
+    profilePic: {
+        width: 85,
+        height: 85,
+        borderRadius: 50,
+        borderWidth: 2,
+        borderColor: "#fff",
+        marginTop: 35,
+        marginBottom: 10
+    },
+    detailBox: {
+        alignItems: "center"
+    },
+    logOutBtn: {
+        // backgroundColor: "#eb8e8ec5",
+        backgroundColor: "#3c353565",
+        paddingHorizontal: 20,
+        paddingVertical: 12,
+        borderRadius: 10,
+        width: "50%",
+        alignItems: "center"
+    },
+    buttonText: {
+        color: "#000",
+        fontSize: 16,
+        fontWeight: "600",
+    },
+    body: {
+        alignItems: "center"
+    }
+})

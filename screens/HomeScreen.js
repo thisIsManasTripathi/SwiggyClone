@@ -1,21 +1,37 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { use } from 'react';
 import { StyleSheet, Text, View, TextInput, FlatList, Pressable, Image } from 'react-native';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import auth from '@react-native-firebase/auth';
+import firestore from '@react-native-firebase/firestore';
+
 import { restaurants } from '../db/restaurants';
+import { menu } from '../db/menu';
+
 
 
 export default function HomeScreen({ navigation }) {
-
-  const handleLogout = async () => {
-    await GoogleSignin.signOut();
-    await auth().signOut();
-  };
+  // console.log(auth().app.options.projectId);
 
   const [text, setText] = useState('');
+  const [restaurants, setRestaurants] = useState('');
+
+  useEffect(() => {
+    const fetchRestaurants = async () => {
+      const data = await firestore().collection("restaurants").get()
+      console.log("use effect ran")
+      const resData = data.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      })) 
+      // console.log(resData)
+      setRestaurants(resData)
+    }
+    fetchRestaurants()
+  }, [])
 
   const categories = [
     {
@@ -48,10 +64,12 @@ export default function HomeScreen({ navigation }) {
           <Text style={styles.lameLine}>What are you craving today?</Text>
         </View>
         <View style={styles.profileBox}>
-          <Image style={styles.profilePic} source={{ uri: auth().currentUser.photoURL }} />
+          <Pressable onPress={() => { navigation.navigate("Profile") }}>
+            <Image style={styles.profilePic} source={{ uri: auth().currentUser.photoURL }} />
+          </Pressable>
         </View>
       </View>
-      <Pressable onPress={()=>{navigation.navigate("Search")}}>
+      <Pressable onPress={() => { navigation.navigate("Search") }}>
         <Text style={styles.searchBar}>Search for your favorite Dishes and Restaurants</Text>
       </Pressable>
       <View style={styles.popularCategoryBox}>
@@ -69,7 +87,7 @@ export default function HomeScreen({ navigation }) {
           renderItem={({ item }) => (
             <Pressable
               style={styles.categoryTiles}
-              onPress={handleLogout}
+            // onPress={migrateMenuItems}
             >
               <Text>
                 {item.icon}
@@ -98,12 +116,12 @@ export default function HomeScreen({ navigation }) {
           >
 
             <View>
-              <Image source={{ uri: item.image }} style={{ width: "100%", height: 200, borderRadius: 20, borderBottomRightRadius: 0, borderBottomLeftRadius: 0 }} />
+              <Image source={{ uri: item.imageUrl }} style={{ width: "100%", height: 200, borderRadius: 20, borderBottomRightRadius: 0, borderBottomLeftRadius: 0 }} />
             </View>
             <View style={{ padding: 12, flexShrink: 1, gap: 3 }}>
               <Text style={{ fontSize: 16, fontWeight: 900 }}>{item.name}</Text>
               {/* <Text style={{}}>{item.}</Text> */}
-              <View style={{ flexDirection: "row", alignItems:"center" }}>
+              <View style={{ flexDirection: "row", alignItems: "center" }}>
                 <View style={styles.starContainer}>
                   <MaterialCommunityIcons name="star" size={15} color="#fff" />
                 </View>
@@ -127,7 +145,7 @@ const styles = StyleSheet.create({
     padding: 20
   },
   topBar: {
-    width:"100%",
+    width: "100%",
     flexDirection: 'row',
     justifyContent: 'space-between',
     gap: 40,
@@ -135,7 +153,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   greetingBox: {
-    marginBottom:20
+    marginBottom: 20
   },
   greetingText: {
     color: '#000',
@@ -166,8 +184,8 @@ const styles = StyleSheet.create({
     // fontSize: 20,
     color: '#6f6f6f',
     marginBottom: 25,
-    padding:15,
-    fontSize:12
+    padding: 15,
+    fontSize: 12
   },
   popularCategoryBox: {
 
@@ -211,13 +229,13 @@ const styles = StyleSheet.create({
   cardPressed: {
     opacity: 0.5,
   },
-  starContainer: { 
+  starContainer: {
     backgroundColor: "#116649",
-    width:16,
-    height:16,
-    borderRadius:10,
-    justifyContent:"center",
-    alignItems:"center"
+    width: 16,
+    height: 16,
+    borderRadius: 10,
+    justifyContent: "center",
+    alignItems: "center"
   }
 
 });
