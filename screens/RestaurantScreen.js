@@ -1,37 +1,42 @@
-import { useState, useEffect } from 'react';
+globalThis.RNFB_SILENCE_MODULAR_DEPRECATION_WARNINGS = true;
+import { useState, useEffect, useContext } from 'react';
 import { StyleSheet, Text, View, TextInput, FlatList, Pressable, Image } from 'react-native';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import firestore from '@react-native-firebase/firestore';
 
+import { CartContext } from '../context/CartContext';
+import AdvanceAddButton from '../components/AdvanceAddButton';
+import CartFloatingSection from '../components/CartFloatingSection';
 
 
 export default function RestaurantScreen({ route, navigation }) {
     // console.log(route.params.restaurantId)
     const [restaurantMenu, setRestaurantMenu] = useState();
     const [restaurantDetails, setRestaurantDetails] = useState(null);
+    const { cartItems, setCartItems, cartRestaurant, setCartRestaurant } = useContext(CartContext);
 
     useEffect(() => {
 
-            const fetchRestaurantDetails = async () => {
-                        try {
+        const fetchRestaurantDetails = async () => {
+            try {
                 const data = await firestore().collection("restaurants").doc(route.params.restaurantId).get()
 
-                console.log("use effect ran of rest")
+                // console.log("use effect ran of rest")
                 // const resData = data.map(doc => ({
                 //     ...doc.data()
                 // }))
-                console.log("here goes the rest details : ", data.data())
+                // console.log("here goes the rest details : ", data.data())
                 setRestaurantDetails(data.data())
             }
-                catch (err) {
+            catch (err) {
                 console.log("DETAILS ERROR:", err);
             }
         }
 
-        
+
         const fetchRestaurantMenu = async () => {
             const data = await firestore().collection("menuItems").where("restaurantId", "==", route.params.restaurantId).get()
-            console.log("use effect ran")
+            // console.log("use effect ran")
             const resData = data.docs.map(doc => ({
                 id: doc.id,
                 ...doc.data()
@@ -44,7 +49,46 @@ export default function RestaurantScreen({ route, navigation }) {
         fetchRestaurantMenu()
     }, [])
 
-    console.log(restaurantDetails)
+    function addToCart(item) {
+        // console.log("item : ",item)
+        // console.log(cartItems)
+        setCartItems(prevCart => {
+            let modCart = [...prevCart];
+            let modItem = { ...item, quantity: 1 };
+            modCart.push(modItem);
+            return modCart;
+        })
+        setCartRestaurant(restaurantDetails);
+    }
+
+    function updateQuantity(itemId, operation) {
+        setCartItems(prevCart => {
+            let modCart = [...prevCart];
+            for (let [index, item] of modCart.entries()) {
+                if (item.id == itemId) {
+                    if ((item.quantity + operation) == 0) {
+                        modCart.splice(index, 1);
+                    }
+                    else {
+                        modCart[index].quantity += operation;
+                    }
+                    break
+                }
+            }
+            console.log("mod Cart : ", modCart)
+            return modCart;
+        });
+    }
+    function findItemInCart(itemId) {
+        for (let item of cartItems) {
+            if (item.id == itemId) {
+                return item;
+            }
+        }
+        return 0;
+    }
+
+    // console.log(restaurantDetails)
     if (restaurantDetails) {
         return (
             <View style={{ flex: 1 }}>
@@ -96,19 +140,33 @@ export default function RestaurantScreen({ route, navigation }) {
                                         <Text style={{ fontWeight: 500 }}>
                                             ₹{item.price}
                                         </Text>
-                                        <Pressable style={styles.addButton}>
-                                            <Text style={{ color: "#1ba672", fontWeight: 500, fontSize: 13 }}>
-                                                ADD
-                                            </Text>
-                                        </Pressable>
+                                        {!(findItemInCart(item.id)) ?
+                                            <Pressable style={styles.addButton} onPress={() => { addToCart(item) }}>
+                                                <Text style={{ color: "#1ba672", fontWeight: 500, fontSize: 13 }}>
+                                                    ADD
+                                                </Text>
+                                            </Pressable> :
+                                            <AdvanceAddButton
+                                                itemId={item.id}
+                                                quantity={findItemInCart(item.id).quantity}
+                                                updateQuantity={updateQuantity}
+                                            />}
+
+
                                     </View>
                                 </View>
                             </View>
                         )}
 
                     />
-                </View>
 
+                </View>
+                {(cartItems.length > 0) ?
+                    <CartFloatingSection
+                        restaurant={cartRestaurant}
+                        navigationObj={navigation}
+                    />
+                    : null}
             </View>
         )
     }

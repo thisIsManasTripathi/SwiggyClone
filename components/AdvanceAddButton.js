@@ -30,7 +30,6 @@ export default function AdvanceAddButton(props) {
 const styles = StyleSheet.create({
     addButtonContainer: {
         flexDirection: "row",
-
     },
     addButton: {
         backgroundColor: "#1ba672",

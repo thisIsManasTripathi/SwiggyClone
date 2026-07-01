@@ -7,22 +7,24 @@ import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import auth from '@react-native-firebase/auth';
 import firestore from '@react-native-firebase/firestore';
+import { CartContext } from '../context/CartContext';
+import { useContext } from 'react';
 
-import { restaurants } from '../db/restaurants';
-import { menu } from '../db/menu';
-
-
+import CartFloatingSection from '../components/CartFloatingSection';
 
 export default function HomeScreen({ navigation }) {
   // console.log(auth().app.options.projectId);
 
   const [text, setText] = useState('');
   const [restaurants, setRestaurants] = useState('');
+  const {cartItems, cartRestaurant} = useContext(CartContext);
+
+  // console.log("cart items : ",cartItems)
 
   useEffect(() => {
     const fetchRestaurants = async () => {
       const data = await firestore().collection("restaurants").get()
-      console.log("use effect ran")
+      // console.log("use effect ran")
       const resData = data.docs.map(doc => ({
         id: doc.id,
         ...doc.data()
@@ -133,6 +135,12 @@ export default function HomeScreen({ navigation }) {
           </Pressable>
         )}
       />
+      {(cartItems.length>0)?
+        <CartFloatingSection 
+            restaurant={cartRestaurant}
+            navigationObj={navigation}
+        />
+        :null}
     </View>
   );
 }

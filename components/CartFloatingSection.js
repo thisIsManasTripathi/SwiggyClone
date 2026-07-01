@@ -24,7 +24,7 @@ export default function CartFloatingSection(props) {
                 </View>
             </View>
             <View>
-                <Pressable style={styles.checkoutBtn}>
+                <Pressable style={styles.checkoutBtn} onPress={()=>{props.navigationObj.navigate("Checkout")}}>
                     <Text style={{color:"#fff", fontSize:13 }}>
                         {totalItems} {totalItems>1?"items":"item"}
                     </Text>

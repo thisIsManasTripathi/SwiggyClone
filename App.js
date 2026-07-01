@@ -4,8 +4,11 @@ import { NavigationContainer } from "@react-navigation/native";
 import { StyleSheet } from "react-native";
 import { LogBox } from "react-native";
 
+import CartProvider from "./context/CartContext";
+
 import AuthStack from "./navigation/AuthStack";
 import AppStack from "./navigation/AppStack";
+
 
 // LogBox.ignoreLogs([
 //   "This method is deprecated (as well as all React Native Firebase namespaced API)",
@@ -35,9 +38,13 @@ export default function App() {
   if (loading) return null
 
   return (
-    <NavigationContainer>
-      {user ? <AppStack /> : <AuthStack />}
-    </NavigationContainer>
+    <CartProvider>
+
+      <NavigationContainer>
+        {user ? <AppStack /> : <AuthStack />}
+      </NavigationContainer>
+      
+    </CartProvider>
   );
 }
 

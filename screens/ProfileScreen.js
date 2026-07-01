@@ -47,6 +47,8 @@ const styles = StyleSheet.create({
         width: 85,
         height: 85,
         borderRadius: 50,
+        borderTopLeftRadius: 0,
+        borderTopRightRadius: 0,
         borderWidth: 2,
         borderColor: "#fff",
         marginTop: 35,
