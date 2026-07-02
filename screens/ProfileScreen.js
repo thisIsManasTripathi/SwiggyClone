@@ -1,12 +1,14 @@
-import React, { useState } from 'react';
+import React, { useState, useContext } from 'react';
 import { StyleSheet, Text, View, TextInput, FlatList, Pressable, Image } from 'react-native';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import auth from '@react-native-firebase/auth';
+import { UserContext } from '../context/UserContext';
 
 
 export default function ProfileScreen({ navigation }) {
-
+    const { appUser, setAppUser } = useContext(UserContext);
+    
     const handleLogout = async () => {
         await GoogleSignin.signOut();
         await auth().signOut();
@@ -17,14 +19,14 @@ export default function ProfileScreen({ navigation }) {
             <View style={styles.profileBox}>
                 <View style={styles.menuButtons}>
                     <Pressable onPress={() => { navigation.goBack() }}><MaterialCommunityIcons name="arrow-left" size={30} color="#fff" /></Pressable>
-                    <Pressable onPress={() => { navigation.goBack() }}><MaterialCommunityIcons name="account-edit-outline" size={30} color="#fff" /></Pressable>
+                    <Pressable onPress={() => { navigation.navigate("EditProfile") }}><MaterialCommunityIcons name="account-edit-outline" size={30} color="#fff" /></Pressable>
 
                 </View>
                 <Image style={styles.profilePic} source={{ uri: auth().currentUser.photoURL }} />
 
                 <View style={styles.detailBox}>
-                    <Text style={{ color: "#ffffffa4", fontSize: 18 }}>{auth().currentUser.displayName}</Text>
-                    <Text style={{ color: "#ffffff8b", fontSize: 16 }}>{auth().currentUser.email}</Text>
+                    <Text style={{ color: "#ffffffa4", fontSize: 18 }}>{appUser.name}</Text>
+                    <Text style={{ color: "#ffffff8b", fontSize: 16 }}>{appUser.email}</Text>
                 </View>
             </View>
             <View style={styles.body}>

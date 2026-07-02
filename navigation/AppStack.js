@@ -6,6 +6,7 @@ import RestaurantScreen from "../screens/RestaurantScreen";
 import SearchScreen from "../screens/SearchScreen";
 import ProfileScreen from "../screens/ProfileScreen";
 import CartScreen from "../screens/CartScreen";
+import ProfileEditScreen from "../screens/ProfileEditScreen";
 
 const Stack = createNativeStackNavigator();
 
@@ -44,6 +45,13 @@ export default function AppStack() {
       <Stack.Screen
         name="Checkout"
         component={CartScreen}
+        options={{
+          headerShown: false
+        }}
+      />
+      <Stack.Screen
+        name="EditProfile"
+        component={ProfileEditScreen}
         options={{
           headerShown: false
         }}

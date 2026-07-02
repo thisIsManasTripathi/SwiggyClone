@@ -13,6 +13,12 @@ export default function CartScreen({ route, navigation }) {
 
     const { cartItems, setCartItems, cartRestaurant, findTotalCartAmount } = useContext(CartContext);
 
+    useEffect(() => {
+        if (cartItems.length === 0) {
+            navigation.goBack();
+        }
+    }, [cartItems, navigation]);
+
     function updateQuantity(itemId, operation) {
         setCartItems(prevCart => {
             let modCart = [...prevCart];
@@ -46,11 +52,18 @@ export default function CartScreen({ route, navigation }) {
         return 0;
     }
 
+    // if (cartItems.length == 0) {
+    //     navigation.goBack();
+    // }
+    // **LESSON** -
+    // Don't change navigtion state while the UI is still rendering,
+    // use useEffect cause it's called when the rendering is complete
+
     return (
         <View style={styles.super}>
             <View style={styles.topBar}>
                 <Pressable onPress={() => { navigation.goBack() }}><MaterialCommunityIcons name="arrow-left" size={30} color="#717171" /></Pressable>
-                <Text>{cartRestaurant.name}</Text>
+                <Text style={{ fontSize: 18, fontWeight: 600, color: "#3c3c3c", marginLeft: 15 }}>{cartRestaurant.name}</Text>
             </View>
             <View>
                 <FlatList
@@ -127,9 +140,11 @@ const styles = StyleSheet.create({
         // justifyContent: "center"
     },
     topBar: {
-        backgroundColor:"#fff",
-        paddingHorizontal:20,
-        paddingVertical: 25
+        backgroundColor: "#fff",
+        paddingHorizontal: 20,
+        paddingVertical: 25,
+        flexDirection: "row",
+        alignItems: "center"
     },
     cartBox: {
         padding: 10,
@@ -151,7 +166,7 @@ const styles = StyleSheet.create({
         marginLeft: 7,
     },
     itemNameLabel: {
-        fontWeight:500,
+        fontWeight: 500,
         color: "#4a4a4a"
     },
     billingMenuBox: {
@@ -161,7 +176,7 @@ const styles = StyleSheet.create({
         width: "90%",
         margin: "auto",
         borderRadius: 20,
-        marginTop:80
+        marginTop: 80
 
     },
     billingMenuBoxEntry: {
