@@ -14,13 +14,17 @@ export default function ProfileScreen({ navigation }) {
 
     return (
         <View style={styles.super}>
-
             <View style={styles.profileBox}>
+                <View style={styles.menuButtons}>
+                    <Pressable onPress={() => { navigation.goBack() }}><MaterialCommunityIcons name="arrow-left" size={30} color="#fff" /></Pressable>
+                    <Pressable onPress={() => { navigation.goBack() }}><MaterialCommunityIcons name="account-edit-outline" size={30} color="#fff" /></Pressable>
+
+                </View>
                 <Image style={styles.profilePic} source={{ uri: auth().currentUser.photoURL }} />
 
                 <View style={styles.detailBox}>
                     <Text style={{ color: "#ffffffa4", fontSize: 18 }}>{auth().currentUser.displayName}</Text>
-                    {/* <Text style={{ color: "#ffffff8b", fontSize: 16 }}>{auth().currentUser.email}</Text> */}
+                    <Text style={{ color: "#ffffff8b", fontSize: 16 }}>{auth().currentUser.email}</Text>
                 </View>
             </View>
             <View style={styles.body}>
@@ -37,11 +41,17 @@ const styles = StyleSheet.create({
     },
     profileBox: {
         backgroundColor: "#000",
-        alignItems: "center",
+        // alignItems: "center",
         marginBottom: 25,
         borderRadius: 30,
         paddingVertical: 40,
         justifyContent: "center"
+    },
+    menuButtons: {
+        flexDirection: "row",
+        justifyContent: "space-between",
+        paddingHorizontal:20,
+        paddingVertical:5,
     },
     profilePic: {
         width: 85,
@@ -51,6 +61,7 @@ const styles = StyleSheet.create({
         borderTopRightRadius: 0,
         borderWidth: 2,
         borderColor: "#fff",
+        margin:"auto",
         marginTop: 35,
         marginBottom: 10
     },

@@ -19,7 +19,7 @@ export default function RestaurantScreen({ route, navigation }) {
 
         const fetchRestaurantDetails = async () => {
             try {
-                const data = await firestore().collection("restaurants").doc(route.params.restaurantId).get()
+                const data = await firestore().collection("restaurants").doc(route.params.restaurantId).get();
 
                 // console.log("use effect ran of rest")
                 // const resData = data.map(doc => ({

@@ -10,6 +10,9 @@ import { LogBox } from "react-native";
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import auth, { connectAuthEmulator } from '@react-native-firebase/auth';
 
+import firestore from '@react-native-firebase/firestore';
+
+
 LogBox.ignoreLogs([
   "This method is deprecated",
 ]);
@@ -25,7 +28,33 @@ GoogleSignin.configure({
 
 export default function LoginScreen() {
 
+  const handleUserAfterLogIn = async (userObj) => {
+    console.log(userObj.uid)
+    const user = await firestore().collection('users').doc(userObj.uid).get();
+    // console.log(user.exists())
+    if (user.exists() === false) {
+        console.log("user does not exist")
+        await firestore()
+          .collection("users")
+          .doc(userObj.uid)
+          .set({
+            name: userObj.displayName ,
+            email: userObj.email,
+            phoneNumber: userObj.phoneNumber, 
+            address: ""
+          });
+          console.log("user added")
+    } else {
+
+        console.log("user exists", user.data())
+
+    }
+  }
+
   const handleGoogleLogin = async () => {
+
+    
+
     try {
       await GoogleSignin.hasPlayServices();
 
@@ -53,6 +82,9 @@ export default function LoginScreen() {
       //   "Firebase User:",
       //   userCredential.user
       // );
+
+      await handleUserAfterLogIn(userCredential.user)
+
 
     } catch (error) {
       console.log(error);

@@ -1,13 +1,15 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useContext } from "react";
 import auth from "@react-native-firebase/auth";
 import { NavigationContainer } from "@react-navigation/native";
 import { StyleSheet } from "react-native";
 import { LogBox } from "react-native";
 
 import CartProvider from "./context/CartContext";
+import UserProvider from "./context/UserContext";
 
 import AuthStack from "./navigation/AuthStack";
 import AppStack from "./navigation/AppStack";
+
 
 
 // LogBox.ignoreLogs([
@@ -18,13 +20,13 @@ import AppStack from "./navigation/AppStack";
 
 export default function App() {
 
-  const [user, setUser] = useState(null)
-  const [loading, setLoading] = useState(true)
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
 
 
   useEffect(() => {
     const unsubscribe = auth().onAuthStateChanged((firebaseUser) => {
-      console.log("AUTH CHANGED", firebaseUser);
+      // console.log("AUTH CHANGED", firebaseUser);
       setUser(firebaseUser);
       setLoading(false)
     })
@@ -32,19 +34,23 @@ export default function App() {
     return unsubscribe
   }, []);
 
-  console.log("USER STATE =", user);
-  console.log("LOADING =", loading);
+  // console.log("USER STATE =", user);
+  // console.log("LOADING =", loading);
 
   if (loading) return null
 
   return (
-    <CartProvider>
+    <UserProvider>
 
-      <NavigationContainer>
-        {user ? <AppStack /> : <AuthStack />}
-      </NavigationContainer>
-      
-    </CartProvider>
+      <CartProvider>
+
+        <NavigationContainer>
+          {user ? <AppStack /> : <AuthStack />}
+        </NavigationContainer>
+
+      </CartProvider>
+
+    </UserProvider>
   );
 }
 
