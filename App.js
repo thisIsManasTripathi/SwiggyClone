@@ -9,6 +9,8 @@ import UserProvider from "./context/UserContext";
 
 import AuthStack from "./navigation/AuthStack";
 import AppStack from "./navigation/AppStack";
+import OwnerStack from "./navigation/OwnerStack";
+import CustomerStack from "./navigation/CustomerStack";
 
 
 
@@ -36,6 +38,7 @@ export default function App() {
 
   // console.log("USER STATE =", user);
   // console.log("LOADING =", loading);
+  console.log("user : ",user)
 
   if (loading) return null
 
@@ -45,7 +48,12 @@ export default function App() {
       <CartProvider>
 
         <NavigationContainer>
-          {user ? <AppStack /> : <AuthStack />}
+          {!user 
+          ? <AuthStack /> 
+          : (user.role === "owner")
+            ? <OwnerStack /> 
+            : <CustomerStack />
+          }
         </NavigationContainer>
 
       </CartProvider>
