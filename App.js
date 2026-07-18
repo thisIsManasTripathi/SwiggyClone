@@ -4,6 +4,8 @@ import { NavigationContainer } from "@react-navigation/native";
 import { StyleSheet } from "react-native";
 import { LogBox } from "react-native";
 
+import firestore from '@react-native-firebase/firestore';
+
 import CartProvider from "./context/CartContext";
 import UserProvider from "./context/UserContext";
 
@@ -24,21 +26,34 @@ export default function App() {
 
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [role, setRole] = useState(null);
 
 
   useEffect(() => {
+    // console.log("app js ue1 ran")
     const unsubscribe = auth().onAuthStateChanged((firebaseUser) => {
       // console.log("AUTH CHANGED", firebaseUser);
       setUser(firebaseUser);
-      setLoading(false)
     })
-
+    
     return unsubscribe
   }, []);
+  
+  useEffect(() => {
+    
+    const fetchRole = async () => {
+      // console.log("app js ue2 ran")
+      const appUserObj = await firestore().collection("users").doc(user.uid).get();
+      setRole(appUserObj.data().role);
+      setLoading(false)
+      console.log("role : ",role)
+    }
+    fetchRole()
+  }, [user])
 
   // console.log("USER STATE =", user);
   // console.log("LOADING =", loading);
-  console.log("user : ",user)
+  // console.log("role : ", role)
 
   if (loading) return null
 
@@ -50,7 +65,7 @@ export default function App() {
         <NavigationContainer>
           {!user 
           ? <AuthStack /> 
-          : (user.role === "owner")
+          : (role === "owner")
             ? <OwnerStack /> 
             : <CustomerStack />
           }

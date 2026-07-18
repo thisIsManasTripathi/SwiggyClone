@@ -2,17 +2,19 @@ import { useState, useEffect } from 'react';
 import { StyleSheet, Text, View, TextInput, FlatList, Pressable, Image } from 'react-native';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 
-// import firestore from '@react-native-firebase/firestore';
+import firestore from '@react-native-firebase/firestore';
 
 import { useContext } from "react";
 import { CartContext } from '../context/CartContext';
+import { UserContext } from '../context/UserContext';
 import AdvanceAddButton from '../components/AdvanceAddButton';
 
 
 export default function CartScreen({ route, navigation }) {
 
     const { cartItems, setCartItems, cartRestaurant, findTotalCartAmount } = useContext(CartContext);
-
+    const { appUser } = useContext(UserContext);
+    // console.log(cartItems)
     useEffect(() => {
         if (cartItems.length === 0) {
             navigation.goBack();
@@ -36,6 +38,26 @@ export default function CartScreen({ route, navigation }) {
             console.log("mod Cart : ", modCart)
             return modCart;
         });
+    }
+
+    async function placeOrder() {
+        console.log("order initiated...")
+        const randDocId = firestore().collection('orders').doc().id;
+        console.log(randDocId)
+        // return
+        console.log("order processing...")
+        await firestore()
+            .collection("orders")
+            .doc(randDocId)
+            .set({
+                restaurantId: cartRestaurant.restaurantId,
+                price: amountToPay,
+                userId: appUser.userId,
+                
+                // deliveryTime: ,
+                orderedItems: cartItems,
+            });
+            console.log("order placed")
     }
 
     let itemTotal = findTotalCartAmount();
@@ -127,6 +149,9 @@ export default function CartScreen({ route, navigation }) {
 
                 </View>
             </View>
+            <Pressable style={styles.logOutBtn} onPress={()=> {placeOrder()}}>
+                <Text style={styles.buttonText}>Place order</Text>
+            </Pressable>
         </View>
     )
 }

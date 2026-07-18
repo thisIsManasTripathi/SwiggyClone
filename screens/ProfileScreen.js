@@ -13,7 +13,7 @@ export default function ProfileScreen({ navigation }) {
         await GoogleSignin.signOut();
         await auth().signOut();
     };
-
+    if (appUser)
     return (
         <View style={styles.super}>
             <View style={styles.profileBox}>

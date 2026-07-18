@@ -13,7 +13,8 @@ function UserProvider({ children }) {
             // console.log(uid)
             const user = await firestore().collection("users").doc(uid).get();
             // console.log(user.data())
-            setAppUser(user.data());
+            setAppUser({...user.data(), userId: uid});
+            // console.log("blah : ",appUser)
         }
         findAndSetUser(auth().currentUser.uid);
     }, [])

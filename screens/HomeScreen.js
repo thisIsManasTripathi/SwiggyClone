@@ -12,7 +12,8 @@ import { UserContext } from '../context/UserContext';
 import { useContext } from 'react';
 
 import CartFloatingSection from '../components/CartFloatingSection';
-import { set } from '@react-native-firebase/app/dist/module/internal/web/firebaseDatabase';
+import { addFields } from '../db/dbModifier';
+
 
 export default function HomeScreen({ navigation }) {
   // console.log(auth().app.options.projectId);
@@ -41,7 +42,7 @@ export default function HomeScreen({ navigation }) {
   }, [])
 
 
-  console.log(appUser)
+  // console.log(appUser)
 
   const categories = [
     {
@@ -98,7 +99,7 @@ export default function HomeScreen({ navigation }) {
             renderItem={({ item }) => (
               <Pressable
                 style={styles.categoryTiles}
-              // onPress={migrateMenuItems}
+              // onPress={addFields}
               >
                 <Text>
                   {item.icon}

@@ -1,0 +1,18 @@
+import firestore from "@react-native-firebase/firestore";
+
+export async function addFields() {
+    console.log("mod fields func ran");
+    const batch = firestore().batch();
+
+    console.log("mod fields func ran 2");
+
+    const snap = await firestore().collection('restaurants').get();
+    console.log("mod fields func ran 3 ", snap.size)
+    snap.forEach(doc => {
+        // console.log(doc)
+        // batch.update(doc.ref, { openingTime: 800, closingTime: 2200, isOpen: true, phoneNumber: "0000000000" }) //first edit
+        batch.update(doc.ref, { createdAt: firestore.Timestamp.fromDate(new Date()) }); //first edit
+    });
+    await batch.commit();
+}
+

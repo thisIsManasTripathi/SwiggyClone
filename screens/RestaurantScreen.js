@@ -26,7 +26,8 @@ export default function RestaurantScreen({ route, navigation }) {
                 //     ...doc.data()
                 // }))
                 // console.log("here goes the rest details : ", data.data())
-                setRestaurantDetails(data.data())
+                setRestaurantDetails({...data.data(), restaurantId: route.params.restaurantId});
+                // console.log("restaurant obj: )
             }
             catch (err) {
                 console.log("DETAILS ERROR:", err);
@@ -59,6 +60,7 @@ export default function RestaurantScreen({ route, navigation }) {
             return modCart;
         })
         setCartRestaurant(restaurantDetails);
+        console.log(cartRestaurant)
     }
 
     function updateQuantity(itemId, operation) {
