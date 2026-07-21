@@ -41,7 +41,8 @@ export default function LoginScreen() {
             name: userObj.displayName ,
             email: userObj.email,
             phoneNumber: userObj.phoneNumber, 
-            address: ""
+            address: "",
+            role: "customer"
           });
           console.log("user added")
     } else {

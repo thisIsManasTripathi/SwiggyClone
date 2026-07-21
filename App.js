@@ -8,6 +8,7 @@ import firestore from '@react-native-firebase/firestore';
 
 import CartProvider from "./context/CartContext";
 import UserProvider from "./context/UserContext";
+import RestaurantProvider from "./context/RestaurantContext";
 
 import AuthStack from "./navigation/AuthStack";
 import AppStack from "./navigation/AppStack";
@@ -35,18 +36,18 @@ export default function App() {
       // console.log("AUTH CHANGED", firebaseUser);
       setUser(firebaseUser);
     })
-    
+
     return unsubscribe
   }, []);
-  
+
   useEffect(() => {
-    
+
     const fetchRole = async () => {
       // console.log("app js ue2 ran")
       const appUserObj = await firestore().collection("users").doc(user.uid).get();
       setRole(appUserObj.data().role);
       setLoading(false)
-      console.log("role : ",role)
+      console.log("role : ", role)
     }
     fetchRole()
   }, [user])
@@ -59,19 +60,22 @@ export default function App() {
 
   return (
     <UserProvider>
+      <RestaurantProvider>
+        
+        <CartProvider>
 
-      <CartProvider>
+          <NavigationContainer>
+            {!user
+              ? <AuthStack />
+              : (role === "owner")
+                ? <OwnerStack />
+                : <CustomerStack />
+            }
+          </NavigationContainer>
 
-        <NavigationContainer>
-          {!user 
-          ? <AuthStack /> 
-          : (role === "owner")
-            ? <OwnerStack /> 
-            : <CustomerStack />
-          }
-        </NavigationContainer>
+        </CartProvider>
 
-      </CartProvider>
+      </RestaurantProvider>
 
     </UserProvider>
   );

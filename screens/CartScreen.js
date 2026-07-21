@@ -51,11 +51,12 @@ export default function CartScreen({ route, navigation }) {
             .doc(randDocId)
             .set({
                 restaurantId: cartRestaurant.restaurantId,
-                price: amountToPay,
+                orderPrice: amountToPay,
                 userId: appUser.userId,
-                
+                orderedAt: firestore.Timestamp.fromDate(new Date()),
                 // deliveryTime: ,
                 orderedItems: cartItems,
+                
             });
             console.log("order placed")
     }

@@ -99,7 +99,7 @@ export default function HomeScreen({ navigation }) {
             renderItem={({ item }) => (
               <Pressable
                 style={styles.categoryTiles}
-              // onPress={addFields}
+              onPress={addFields}
               >
                 <Text>
                   {item.icon}
@@ -157,7 +157,7 @@ export default function HomeScreen({ navigation }) {
   else {
     return
     (
-      <Text>Aa rha hu BC</Text>
+      <Text>Loading...</Text>
     )
   }
 }

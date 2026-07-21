@@ -11,7 +11,8 @@ export async function addFields() {
     snap.forEach(doc => {
         // console.log(doc)
         // batch.update(doc.ref, { openingTime: 800, closingTime: 2200, isOpen: true, phoneNumber: "0000000000" }) //first edit
-        batch.update(doc.ref, { createdAt: firestore.Timestamp.fromDate(new Date()) }); //first edit
+        // batch.update(doc.ref, { createdAt: firestore.Timestamp.fromDate(new Date()) }); //first edit
+        batch.update(doc.ref, { ownerId : "OFWBntz2u4dmY2VEMayGaTfXu693" }); //second edit
     });
     await batch.commit();
 }
