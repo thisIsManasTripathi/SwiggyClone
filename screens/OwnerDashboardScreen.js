@@ -1,163 +1,215 @@
-import { useState, useEffect } from 'react';
-import { StyleSheet, Text, View, TextInput, FlatList, Pressable, Image, ToastAndroid } from 'react-native';
+import { useState, useEffect, useContext } from 'react';
+import { useNavigation } from '@react-navigation/native';
+import { StyleSheet, Text, View, Pressable, ScrollView } from 'react-native';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
-
 import firestore from '@react-native-firebase/firestore';
 
-import { useContext } from "react";
-import { CartContext } from '../context/CartContext';
 import { UserContext } from '../context/UserContext';
-import AdvanceAddButton from '../components/AdvanceAddButton';
 import { RestaurantContext } from '../context/RestaurantContext';
-import { cosineDistance } from '@react-native-firebase/app/dist/module/internal/web/firebaseFirestorePipelines';
 
-
-export default function OwnerDashBoardScreen({ route, navigation }) {
-    const [loading, setLoading] = useState(true);
+export default function OwnerDashBoardScreen({ navigation }) {
     const [monthlyAnalytics, setMonthlyAnalytics] = useState([]);
     const { appUser } = useContext(UserContext);
     const { appRestaurant } = useContext(RestaurantContext);
 
     useEffect(() => {
         const loadAnalytics = async () => {
-            // console.log("la ue ran")
             if (!appRestaurant) return;
+
             try {
-                let ordersThisMonth = [];
+                const ordersThisMonth = [];
 
                 const date = new Date();
-                const monthStart = new Date(date.getFullYear(), date.getMonth(), 1)
+                const monthStart = new Date(date.getFullYear(), date.getMonth(), 1);
                 const monthEnd = new Date(date.getFullYear(), date.getMonth() + 1, 1);
 
-                const allOrders = await firestore().collection("orders")
-                    .where('restaurantId', '==', appRestaurant.restaurantId)
-                    .where('orderedAt', '>=', firestore.Timestamp.fromDate(monthStart))
-                    .where('orderedAt', '<', firestore.Timestamp.fromDate(monthEnd))
+                const allOrders = await firestore()
+                    .collection("orders")
+                    .where("restaurantId", "==", appRestaurant.restaurantId)
+                    .where("orderedAt", ">=", firestore.Timestamp.fromDate(monthStart))
+                    .where("orderedAt", "<", firestore.Timestamp.fromDate(monthEnd))
                     .get();
-                // console.log("lalala : ",allOrders.data())
-                allOrders.forEach(order => {
-                    console.log(order.data())
-                    ordersThisMonth.push(order.data());
-                });
-                setMonthlyAnalytics(ordersThisMonth);
 
+                allOrders.forEach(order => ordersThisMonth.push(order.data()));
+                setMonthlyAnalytics(ordersThisMonth);
             } catch (err) {
                 console.log(err);
             }
+        };
 
-        }
         loadAnalytics();
-
     }, [appRestaurant]);
 
     function totalSales() {
-        let sum = 0;
-        for (const order of monthlyAnalytics) {
-            sum += order.orderPrice;
-        }
-        return sum;
+        return monthlyAnalytics.reduce((sum, order) => sum + order.orderPrice, 0);
     }
 
-    console.log("app restaurant : ", appRestaurant)
+    if (!appRestaurant) return <Text>Loading...</Text>;
 
-    if (!appRestaurant) {
-        return (
-            <Text>Loading...</Text>
-        )
-    };
     return (
-        <View style={styles.super}>
-            <View style={styles.highlightsBoard}>
-                <View style={styles.mainHighlight}>
-                    <Text style={{fontWeight: 900, fontSize:30}}>
-                        ₹ {totalSales()}
-                    </Text>
-                </View>
-                <View style={styles.sideHighlight}>
-                    <View style={styles.sideHighlightEntry}>
-                        <Text style={{fontWeight: 600, fontSize: 18}}>{monthlyAnalytics.length}</Text>
-                        <Text style={{fontWeight: 500, fontSize: 14}}>Orders Placed</Text>
+        <ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 30 }}>
+            <Text style={styles.title}>Owner Dashboard</Text>
+            <Text style={styles.subtitle}>{appRestaurant.restaurantName}</Text>
+
+            <View style={styles.analyticsCard}>
+                <Text style={styles.analyticsHeading}>This Month</Text>
+
+                <Text style={styles.revenue}>₹{totalSales()}</Text>
+                <Text style={styles.revenueLabel}>Total Revenue</Text>
+
+                <View style={styles.statsRow}>
+                    <View style={styles.statCard}>
+                        <Text style={styles.statValue}>{monthlyAnalytics.length}</Text>
+                        <Text style={styles.statLabel}>Orders</Text>
                     </View>
-                    <View style={styles.sideHighlightEntry}>
-                        <Text style={{fontWeight: 500, fontSize: 14}}></Text>
-                        <Text></Text>
+
+                    <View style={styles.statCard}>
+                        <Text style={styles.statValue}>
+                            ₹{monthlyAnalytics.length ? Math.round(totalSales() / monthlyAnalytics.length) : 0}
+                        </Text>
+                        <Text style={styles.statLabel}>Avg Order</Text>
                     </View>
-                    <View style={styles.sideHighlightEntry}>
-                        <Text style={{fontWeight: 500, fontSize: 14}}></Text>
-                        <Text></Text>
+
+                    <View style={styles.statCard}>
+                        <Text style={styles.statValue}>--</Text>
+                        <Text style={styles.statLabel}>Customers</Text>
                     </View>
                 </View>
             </View>
 
-            <View style={styles.optionBoard}>
+            <Text style={styles.sectionTitle}>Quick Actions</Text>
 
-                <View style={styles.rows}>
-                    <Pressable onPress={console.log} style={[styles.optionButtons,]}>
-                        <MaterialCommunityIcons name="star" size={15} color="#fff" />
-                        <Text>
-                            Add Items
-                        </Text>
-                    </Pressable>
-                    <Pressable onPress={console.log} style={[styles.optionButtons,]}>
-                        <MaterialCommunityIcons name="star" size={15} color="#fff" />
-                        <Text>
-                            Update Restaurant Info
-                        </Text>
-                    </Pressable>
-                </View>
-
-                <View style={styles.rows}>
-                    <Pressable onPress={console.log} style={[styles.optionButtons,]}>
-                        <MaterialCommunityIcons name="star" size={15} color="#fff" />
-                        <Text>
-                            View Detailed Analytics
-                        </Text>
-                    </Pressable>
-                    <Pressable onPress={console.log} style={[styles.optionButtons,]}>
-                        <MaterialCommunityIcons name="star" size={15} color="#fff" />
-                        <Text>
-                            More Settings
-                        </Text>
-                    </Pressable>
-                </View>
-                <Pressable onPress={() => { navigation.navigate("Profile") }} style={[styles.optionButtons,]}>
-                    <MaterialCommunityIcons name="star" size={15} color="#fff" />
-                    <Text>
-                        Profile
-                    </Text>
-                </Pressable>
+            <View style={styles.row}>
+                <ActionCard icon="plus-box" title="Add Items" navScreen={"RestaurantDetails"}/>
+                <ActionCard icon="store-edit" title="Restaurant Info" navScreen={"RestaurantDetails"}/>
             </View>
-        </View>
-    )
+
+            <View style={styles.row}>
+                <ActionCard icon="chart-box" title="Analytics" navScreen={"RestaurantDetails"}/>
+                <ActionCard icon="cog" title="Settings" navScreen={"RestaurantDetails"}/>
+            </View>
+
+            <Pressable
+                style={styles.profileButton}
+                onPress={() => {navigation.navigate("Profile")}}
+            >
+                <MaterialCommunityIcons name="account-circle" size={22} color="#FC8019" />
+                <Text style={styles.profileText}>Profile</Text>
+            </Pressable>
+        </ScrollView>
+    );
+}
+
+function ActionCard({ icon, title, navScreen }) {
+    const navigation = useNavigation();
+    return (
+        <Pressable style={styles.actionCard} onPress={()=>{navigation.navigate(navScreen)}} >
+            <View style={styles.iconCircle}>
+                <MaterialCommunityIcons name={icon} size={28} color="#FC8019" />
+            </View>
+            <Text style={styles.actionText}>{title}</Text>
+        </Pressable>
+    );
 }
 
 const styles = StyleSheet.create({
-    super: {
+    container: {
         flex: 1,
-        paddingVertical: 15,
-        paddingHorizontal: 10,
-        backgroundColor: "#f0f0f5",
-        alignItems: "center"
+        backgroundColor: "#F6F6F8",
+        padding: 18,
     },
-    highlightsBoard: {
-        // flex:1 ,
+    title: {
+        fontSize: 28,
+        fontWeight: "700",
+    },
+    subtitle: {
+        color: "#666",
+        marginBottom: 20,
+    },
+    analyticsCard: {
         backgroundColor: "#fff",
-        width: "80%",
-        flexDirection: "row",
-        padding: 15,
-        borderRadius: 16
+        borderRadius: 18,
+        padding: 20,
+        elevation: 3,
     },
-    mainHighlight: {
-        width: "60%",
+    analyticsHeading: {
+        color: "#777",
+        marginBottom: 10,
+    },
+    revenue: {
+        fontSize: 38,
+        fontWeight: "800",
+        color: "#FC8019",
+    },
+    revenueLabel: {
+        color: "#666",
+        marginBottom: 20,
+    },
+    statsRow: {
+        flexDirection: "row",
+        justifyContent: "space-between",
+        gap: 10,
+    },
+    statCard: {
+        flex: 1,
+        backgroundColor: "#F7F7F7",
+        borderRadius: 14,
+        paddingVertical: 14,
+        alignItems: "center",
+    },
+    statValue: {
+        fontSize: 20,
+        fontWeight: "700",
+    },
+    statLabel: {
+        color: "#666",
+        marginTop: 4,
+    },
+    sectionTitle: {
+        marginTop: 25,
+        marginBottom: 15,
+        fontSize: 22,
+        fontWeight: "700",
+    },
+    row: {
+        flexDirection: "row",
+        gap: 12,
+        marginBottom: 12,
+    },
+    actionCard: {
+        flex: 1,
+        backgroundColor: "#fff",
+        borderRadius: 18,
+        paddingVertical: 22,
+        alignItems: "center",
+        elevation: 2,
+    },
+    iconCircle: {
+        width: 54,
+        height: 54,
+        borderRadius: 27,
+        backgroundColor: "#FFF1E7",
         justifyContent: "center",
-        alignItems: "center"
+        alignItems: "center",
+        marginBottom: 12,
     },
-    rows: {
+    actionText: {
+        textAlign: "center",
+        fontWeight: "600",
+    },
+    profileButton: {
+        marginTop: 18,
+        backgroundColor: "#fff",
+        borderRadius: 16,
+        padding: 18,
         flexDirection: "row",
+        justifyContent: "center",
+        alignItems: "center",
+        gap: 8,
+        elevation: 2,
     },
-    optionButtons: {
-        backgroundColor: "#dd4600",
-        borderRadius: 10,
-        flexWrap: "wrap"
-    }
-})
+    profileText: {
+        fontWeight: "600",
+        fontSize: 16,
+    },
+});

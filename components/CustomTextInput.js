@@ -62,7 +62,8 @@ const styles = StyleSheet.create({
     input: {
         fontSize: 16,
         color: "#222",
-        paddingRight: 70,
+        paddingRight: 50,
+        maxWidth:"80%"
     },
 
     editButton: {

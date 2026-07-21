@@ -4,6 +4,8 @@ from "@react-navigation/native-stack";
 import ProfileScreen from "../screens/ProfileScreen";
 import ProfileEditScreen from "../screens/ProfileEditScreen";
 import OwnerDashBoardScreen from "../screens/OwnerDashboardScreen";
+import RestaurantDetailsScreen from "../screens/RestaurantDetailsScreen";
+import RestaurantEditDetailsScreen from "../screens/RestaurantEditDetailsScreen";
 
 const Stack = createNativeStackNavigator();
 
@@ -15,6 +17,20 @@ export default function OwnerStack() {
       <Stack.Screen
         name="Dashboard"
         component={OwnerDashBoardScreen}
+        options={{
+          headerShown: false
+        }}
+      />
+      <Stack.Screen
+        name="RestaurantDetails"
+        component={RestaurantDetailsScreen}
+        options={{
+          headerShown: false
+        }}
+      />
+      <Stack.Screen
+        name="RestaurantEditDetails"
+        component={RestaurantEditDetailsScreen}
         options={{
           headerShown: false
         }}
