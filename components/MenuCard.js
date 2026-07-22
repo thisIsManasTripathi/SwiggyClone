@@ -10,7 +10,10 @@ import {
 import MaterialCommunityIcons
 from "@expo/vector-icons/MaterialCommunityIcons";
 
+import { useNavigation } from "@react-navigation/native";
+
 export default function MenuCard({item}) {
+    const navigation = useNavigation();
 
     return (
 
@@ -151,7 +154,7 @@ export default function MenuCard({item}) {
                 <View style={styles.bottomRow}>
 
                     <Pressable
-                        // onPress={onEdit}
+                        onPress={()=>{navigation.navigate("MenuItemEdit", {item: item})}}
                         style={styles.editButton}
                     >
 

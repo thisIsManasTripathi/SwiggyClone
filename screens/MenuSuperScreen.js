@@ -38,8 +38,7 @@ export default function MenuSuperScreen({ navigation }) {
         }
 
         fetchMenuItems();
-    }, [appRestaurant])
-
+    }, [])
     return (
         <View style={styles.super}>
             <View style={styles.menuButtons}>
@@ -53,12 +52,31 @@ export default function MenuSuperScreen({ navigation }) {
                     style={{ width: "90%" }}
 
                     renderItem={({ item }) => (
-                        <MenuCard 
+                        <MenuCard
                             item={item}
-                        /> 
+                        />
                     )}
                 />
             </View>
+
+            <Pressable
+                style={styles.fab}
+                onPress={() =>
+                    navigation.navigate("MenuItemEdit", {
+                        mode: "add",
+                    })
+                }
+            >
+                <MaterialCommunityIcons
+                    name="plus"
+                    size={24}
+                    color="white"
+                />
+
+                <Text style={styles.fabText}>
+                    Add Item
+                </Text>
+            </Pressable>
 
         </View>
     )
@@ -67,14 +85,16 @@ const styles = StyleSheet.create({
     super: {
         flex: 1,
         paddingHorizontal: 10,
-        paddingVertical: 10,
+        paddingVertical: 20,
         alignItems: "center",
+
     },
     main: {
         width: "100%",
         alignItems: "center",
         gap: 30,
-        marginTop: 30,
+        marginTop: 10,
+        // marginBottom: 30,
     },
     menuButtons: {
         width: "100%",
@@ -87,5 +107,40 @@ const styles = StyleSheet.create({
         // backgroundColor:"#fcfcfc",
         // marginTop:10,
         gap: 20,
+    },
+    fab: {
+        position: "absolute",
+
+        right: 20,
+        bottom: 25,
+
+        flexDirection: "row",
+        alignItems: "center",
+
+        backgroundColor: "#FC8019",
+
+        paddingHorizontal: 18,
+        height: 56,
+
+        borderRadius: 28,
+
+        elevation: 8,
+
+        shadowColor: "#000",
+        shadowOpacity: 0.25,
+        shadowRadius: 8,
+        shadowOffset: {
+            width: 0,
+            height: 4,
+        },
+    },
+
+    fabText: {
+        marginLeft: 8,
+
+        color: "white",
+
+        fontWeight: "700",
+        fontSize: 16,
     },
 });
