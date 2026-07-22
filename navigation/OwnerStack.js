@@ -6,6 +6,7 @@ import ProfileEditScreen from "../screens/ProfileEditScreen";
 import OwnerDashBoardScreen from "../screens/OwnerDashboardScreen";
 import RestaurantDetailsScreen from "../screens/RestaurantDetailsScreen";
 import RestaurantEditDetailsScreen from "../screens/RestaurantEditDetailsScreen";
+import MenuSuperScreen from "../screens/MenuSuperScreen";
 
 const Stack = createNativeStackNavigator();
 
@@ -31,6 +32,13 @@ export default function OwnerStack() {
       <Stack.Screen
         name="RestaurantEditDetails"
         component={RestaurantEditDetailsScreen}
+        options={{
+          headerShown: false
+        }}
+      />
+      <Stack.Screen
+        name="MenuEdit"
+        component={MenuSuperScreen}
         options={{
           headerShown: false
         }}

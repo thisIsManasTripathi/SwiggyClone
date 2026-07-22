@@ -6,6 +6,7 @@ import firestore from '@react-native-firebase/firestore';
 
 import { UserContext } from '../context/UserContext';
 import { RestaurantContext } from '../context/RestaurantContext';
+import { addFields } from '../db/dbModifier';
 
 export default function OwnerDashBoardScreen({ navigation }) {
     const [monthlyAnalytics, setMonthlyAnalytics] = useState([]);
@@ -80,7 +81,7 @@ export default function OwnerDashBoardScreen({ navigation }) {
             <Text style={styles.sectionTitle}>Quick Actions</Text>
 
             <View style={styles.row}>
-                <ActionCard icon="plus-box" title="Add Items" navScreen={"RestaurantDetails"}/>
+                <ActionCard icon="plus-box" title="Add Items" navScreen={"MenuEdit"}/>
                 <ActionCard icon="store-edit" title="Restaurant Info" navScreen={"RestaurantDetails"}/>
             </View>
 
@@ -91,7 +92,8 @@ export default function OwnerDashBoardScreen({ navigation }) {
 
             <Pressable
                 style={styles.profileButton}
-                onPress={() => {navigation.navigate("Profile")}}
+                // onPress={() => {navigation.navigate("Profile")}}
+                onPress={() => {addFields()}}
             >
                 <MaterialCommunityIcons name="account-circle" size={22} color="#FC8019" />
                 <Text style={styles.profileText}>Profile</Text>
