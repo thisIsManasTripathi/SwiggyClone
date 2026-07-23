@@ -87,13 +87,13 @@ export default function OwnerDashBoardScreen({ navigation }) {
 
             <View style={styles.row}>
                 <ActionCard icon="chart-box" title="Analytics" navScreen={"RestaurantDetails"}/>
-                <ActionCard icon="cog" title="Settings" navScreen={"RestaurantDetails"}/>
+                <ActionCard icon="order-bool-ascending-variant" title="Orders" navScreen={"Orders"}/>
             </View>
 
             <Pressable
                 style={styles.profileButton}
-                onPress={() => {navigation.navigate("Profile")}}
-                // onPress={() => {addFields()}}
+                // onPress={() => {navigation.navigate("Profile")}}
+                onPress={() => {addFields()}}
             >
                 <MaterialCommunityIcons name="account-circle" size={22} color="#FC8019" />
                 <Text style={styles.profileText}>Profile</Text>
