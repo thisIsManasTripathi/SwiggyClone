@@ -31,7 +31,7 @@ export default function OrderHistoryScreen({ navigation }) {
     function openOrder(order) {
 
         // TODO:
-        // navigation.navigate("OrderDetailsScreen", { order });
+        navigation.navigate("OrderDetails", { order });
 
     }
 

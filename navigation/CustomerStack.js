@@ -8,6 +8,8 @@ import ProfileScreen from "../screens/ProfileScreen";
 import CartScreen from "../screens/CartScreen";
 import ProfileEditScreen from "../screens/ProfileEditScreen";
 import OwnerRegistrationScreen from "../screens/OwnerRegistrationScreen";
+import OrderHistoryScreen from "../screens/OrdersHistoryScreen";
+import OrderDetailsScreen from "../screens/OrderDetailsScreen";
 
 const Stack = createNativeStackNavigator();
 
@@ -53,6 +55,20 @@ export default function CustomerStack() {
       <Stack.Screen
         name="EditProfile"
         component={ProfileEditScreen}
+        options={{
+          headerShown: false
+        }}
+      />
+      <Stack.Screen
+        name="OrderHistory"
+        component={OrderHistoryScreen}
+        options={{
+          headerShown: false
+        }}
+      />
+      <Stack.Screen
+        name="OrderDetails"
+        component={OrderDetailsScreen}
         options={{
           headerShown: false
         }}
