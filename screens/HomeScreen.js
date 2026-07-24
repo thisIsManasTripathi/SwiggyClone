@@ -99,7 +99,7 @@ export default function HomeScreen({ navigation }) {
             renderItem={({ item }) => (
               <Pressable
                 style={styles.categoryTiles}
-              onPress={addFields}
+              // onPress={addFields}
               >
                 <Text>
                   {item.icon}

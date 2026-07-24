@@ -14,7 +14,7 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.anonymous.swiggy_clone"
+      "bundleIdentifier": "com.anonymous.swiggyclone"
     },
     "android": {
       "adaptiveIcon": {
@@ -28,7 +28,8 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      "@react-native-vector-icons/material-icons"
+      "@react-native-vector-icons/material-icons",
+      "@react-native-community/datetimepicker"
     ]
   }
 }

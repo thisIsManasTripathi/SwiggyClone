@@ -19,7 +19,7 @@ export async function addFields() {
         // batch.update(doc.ref, { inStock : true }); //third edit
         // batch.update(doc.ref, { veg : false }); //three.five edit
         // batch.update(doc.ref, { status : firestore.FieldValue.delete }); //fourth edit
-        batch.update(doc.ref, { status : "placed" }); //four.five edit
+        // batch.update(doc.ref, { status : "placed" }); //four.five edit
         // batch.update(doc.ref, { customerName : "Rohan" }); //fifth edit
     });
     await batch.commit();

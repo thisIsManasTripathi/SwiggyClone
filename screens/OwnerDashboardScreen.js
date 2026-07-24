@@ -92,8 +92,8 @@ export default function OwnerDashBoardScreen({ navigation }) {
 
             <Pressable
                 style={styles.profileButton}
-                // onPress={() => {navigation.navigate("Profile")}}
-                onPress={() => {addFields()}}
+                onPress={() => {navigation.navigate("Profile")}}
+                // onPress={() => {addFields()}}
             >
                 <MaterialCommunityIcons name="account-circle" size={22} color="#FC8019" />
                 <Text style={styles.profileText}>Profile</Text>

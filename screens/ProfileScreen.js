@@ -33,6 +33,11 @@ export default function ProfileScreen({ navigation }) {
                 <Pressable style={styles.logOutBtn} onPress={handleLogout}>
                     <Text style={styles.buttonText}>Log Out</Text>
                 </Pressable>
+                {appUser.role=="customer"
+                ?<Pressable style={styles.logOutBtn} onPress={()=>{navigation.navigate("OwnerRegistration")}}>
+                    <Text style={styles.buttonText}>Register as an Owner</Text>
+                </Pressable>
+                :null}
             </View>
         </View>
     )
