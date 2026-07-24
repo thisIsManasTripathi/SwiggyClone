@@ -5,7 +5,8 @@ import firestore from '@react-native-firebase/firestore';
 export const UserContext = createContext();
 
 function UserProvider({ children }) {
-    const [appUser, setAppUser] = useState(null)
+    const [appUser, setAppUser] = useState(null);
+    const [currentOrder, setCurrentOrder] = useState(null);
 
     useEffect(() => {
         // console.log("app user UE ran")

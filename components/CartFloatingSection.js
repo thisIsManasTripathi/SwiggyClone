@@ -32,10 +32,6 @@ export default function CartFloatingSection(props) {
                         Checkout
                     </Text>
                 </Pressable>
-
-                {/* <Pressable style={styles.deleteCartBtn}>
-
-                </Pressable> */}
                 
             </View>
         </View>
