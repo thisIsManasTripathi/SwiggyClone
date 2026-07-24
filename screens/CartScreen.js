@@ -82,146 +82,483 @@ export default function CartScreen({ route, navigation }) {
     // Don't change navigtion state while the UI is still rendering,
     // use useEffect cause it's called when the rendering is complete
 
-    return (
-        <View style={styles.super}>
-            <View style={styles.topBar}>
-                <Pressable onPress={() => { navigation.goBack() }}><MaterialCommunityIcons name="arrow-left" size={30} color="#717171" /></Pressable>
-                <Text style={{ fontSize: 18, fontWeight: 600, color: "#3c3c3c", marginLeft: 15 }}>{cartRestaurant.name}</Text>
-            </View>
-            <View>
-                <FlatList
-                    data={cartItems}
-                    style={styles.cartBox}
-                    renderItem={({ item }) => (
-                        <View style={styles.cartBoxEntry}>
-                            <View style={{ width: "60%", padding: 10 }}>
-                                <Text style={styles.itemNameLabel}>{item.name}</Text>
-                            </View>
-                            <View style={{ flexDirection: "row", gap: 10, width: "40%" }}>
-                                <View style={{ width: "50%", alignItems: "center" }}>
-                                    <AdvanceAddButton
-                                        itemId={item.id}
-                                        updateQuantity={updateQuantity}
-                                        quantity={item.quantity}
-                                    />
-                                </View>
-                                <View style={{ textAlign: "center" }}>
-                                    <Text style={styles.itemPriceLabel}>₹{findItemInCart(item.id).price * findItemInCart(item.id).quantity}</Text>
-                                </View>
-                            </View>
-                        </View>
-                    )}
+return (
+    <View style={styles.super}>
+
+        {/* Header */}
+
+        <View style={styles.topBar}>
+
+            <Pressable
+                style={styles.backButton}
+                onPress={() => navigation.goBack()}
+            >
+                <MaterialCommunityIcons
+                    name="arrow-left"
+                    size={26}
+                    color="#444"
                 />
+            </Pressable>
 
-                <View style={styles.billingMenuBox}>
-                    <View style={styles.billingMenuBoxEntry}>
-                        <Text style={styles.billingMenuBoxEntryLabel}>
-                            Item Total
+            <View style={{ flex: 1 }}>
+
+                <Text
+                    style={styles.restaurantName}
+                    numberOfLines={1}
+                >
+                    {cartRestaurant.name}
+                </Text>
+
+                <Text style={styles.itemCount}>
+                    {cartItems.length}{" "}
+                    {cartItems.length === 1
+                        ? "Item"
+                        : "Items"}
+                </Text>
+
+            </View>
+
+        </View>
+
+        <FlatList
+            data={cartItems}
+            keyExtractor={(item) => item.id.toString()}
+            showsVerticalScrollIndicator={false}
+
+            contentContainerStyle={styles.scrollContent}
+
+            ListHeaderComponent={
+                <>
+                    <Text style={styles.sectionTitle}>
+                        Your Order
+                    </Text>
+                </>
+            }
+
+            renderItem={({ item }) => (
+
+                <View style={styles.cartCard}>
+
+                    <View style={styles.itemInfo}>
+
+                        <Text style={styles.itemNameLabel}>
+                            {item.name}
                         </Text>
-                        <Text style={styles.billingMenuBoxEntryPrice}>
-                            ₹{itemTotal}
+
+                        <Text style={styles.itemPriceLabel}>
+                            ₹
+                            {
+                                findItemInCart(item.id)
+                                    .price *
+                                findItemInCart(item.id)
+                                    .quantity
+                            }
                         </Text>
-                    </View>
-                    <View style={styles.billingMenuBoxEntry}>
-                        <Text style={styles.billingMenuBoxEntryLabel}>
-                            Delivery Fee
-                        </Text>
-                        <Text style={styles.billingMenuBoxEntryPrice}>
-                            {deliveryFee ? `₹${deliveryFee}` : "FREE"}
-                        </Text>
-                    </View>
-                    <View style={styles.billingMenuBoxEntry}>
-                        <Text style={styles.billingMenuBoxEntryLabel}>
-                            GST & other charges
-                        </Text>
-                        <Text style={styles.billingMenuBoxEntryPrice}>
-                            ₹{tax}
-                        </Text>
-                    </View>
-                    <View style={styles.billingMenuBoxEntry}>
-                        <Text style={[styles.billingMenuBoxEntryLabel, styles.mainEntry]}>
-                            To Pay
-                        </Text>
-                        <Text style={[styles.billingMenuBoxEntryPrice, styles.mainEntry]}>
-                            ₹{amountToPay}
-                        </Text>
+
                     </View>
 
+                    <AdvanceAddButton
+                        itemId={item.id}
+                        updateQuantity={updateQuantity}
+                        quantity={item.quantity}
+                    />
 
                 </View>
+
+            )}
+
+            ListFooterComponent={
+                <>
+
+                    {/* Bill */}
+
+                    <View style={styles.billCard}>
+
+                        <Text style={styles.billTitle}>
+                            Bill Details
+                        </Text>
+
+                        <View style={styles.billRow}>
+                            <Text
+                                style={
+                                    styles.billLabel
+                                }
+                            >
+                                Item Total
+                            </Text>
+
+                            <Text
+                                style={
+                                    styles.billValue
+                                }
+                            >
+                                ₹{itemTotal}
+                            </Text>
+                        </View>
+
+                        <View style={styles.billRow}>
+                            <Text
+                                style={
+                                    styles.billLabel
+                                }
+                            >
+                                Delivery Fee
+                            </Text>
+
+                            <Text
+                                style={[
+                                    styles.billValue,
+                                    !deliveryFee &&
+                                        styles.freeText,
+                                ]}
+                            >
+                                {deliveryFee
+                                    ? `₹${deliveryFee}`
+                                    : "FREE"}
+                            </Text>
+                        </View>
+
+                        <View style={styles.billRow}>
+                            <Text
+                                style={
+                                    styles.billLabel
+                                }
+                            >
+                                GST & Charges
+                            </Text>
+
+                            <Text
+                                style={
+                                    styles.billValue
+                                }
+                            >
+                                ₹{tax}
+                            </Text>
+                        </View>
+
+                        <View style={styles.separator} />
+
+                        <View style={styles.billRow}>
+
+                            <Text
+                                style={
+                                    styles.totalLabel
+                                }
+                            >
+                                To Pay
+                            </Text>
+
+                            <Text
+                                style={
+                                    styles.totalValue
+                                }
+                            >
+                                ₹{amountToPay}
+                            </Text>
+
+                        </View>
+
+                    </View>
+
+                    <View
+                        style={{
+                            height: 110,
+                        }}
+                    />
+
+                </>
+            }
+        />
+
+        {/* Bottom Checkout */}
+
+        <View style={styles.bottomBar}>
+
+            <View>
+
+                <Text
+                    style={styles.bottomPriceLabel}
+                >
+                    Total
+                </Text>
+
+                <Text
+                    style={styles.bottomPrice}
+                >
+                    ₹{amountToPay}
+                </Text>
+
             </View>
-            <Pressable style={styles.logOutBtn} onPress={()=> {placeOrder()}}>
-                <Text style={styles.buttonText}>Place order</Text>
+
+            <Pressable
+                style={styles.placeOrderButton}
+                onPress={placeOrder}
+            >
+
+                <Text
+                    style={styles.buttonText}
+                >
+                    Place Order
+                </Text>
+
+                <MaterialCommunityIcons
+                    name="arrow-right"
+                    size={20}
+                    color="white"
+                />
+
             </Pressable>
+
         </View>
-    )
+
+    </View>
+);
 }
 const styles = StyleSheet.create({
+
     super: {
         flex: 1,
-        backgroundColor: "#f0f0f5",
+        backgroundColor: "#F5F6FA",
+    },
 
-        // paddingHorizontal: 15,
-        // paddingVertical: 40
-        // justifyContent: "center"
-    },
+    /* ---------- Header ---------- */
+
     topBar: {
-        backgroundColor: "#fff",
-        paddingHorizontal: 20,
-        paddingVertical: 25,
         flexDirection: "row",
-        alignItems: "center"
+        alignItems: "center",
+
+        paddingHorizontal: 20,
+        paddingTop: 22,
+        paddingBottom: 18,
+
+        backgroundColor: "white",
+
+        borderBottomWidth: 1,
+        borderBottomColor: "#F1F1F1",
     },
-    cartBox: {
-        padding: 10,
-        gap: 5,
-        marginTop: "20%",
-        backgroundColor: "#fff",
-        width: "90%",
-        margin: "auto",
-        borderRadius: 20
+
+    backButton: {
+        marginRight: 16,
     },
-    cartBoxEntry: {
+
+    restaurantName: {
+        fontSize: 22,
+        fontWeight: "700",
+        color: "#222",
+    },
+
+    itemCount: {
+        marginTop: 4,
+
+        color: "#888",
+        fontSize: 14,
+    },
+
+    /* ---------- Scroll ---------- */
+
+    scrollContent: {
+        paddingHorizontal: 18,
+        paddingTop: 22,
+        paddingBottom: 10,
+    },
+
+    sectionTitle: {
+        fontSize: 24,
+        fontWeight: "700",
+        color: "#222",
+
+        marginBottom: 18,
+    },
+
+    /* ---------- Cart Card ---------- */
+
+    cartCard: {
         flexDirection: "row",
         justifyContent: "space-between",
-        alignItems: "center"
-        // marginBottom:3,
-        // padding:10
-    },
-    itemPriceLabel: {
-        marginLeft: 7,
-    },
-    itemNameLabel: {
-        fontWeight: 500,
-        color: "#4a4a4a"
-    },
-    billingMenuBox: {
-        backgroundColor: "#fff",
-        padding: 20,
-        gap: 10,
-        width: "90%",
-        margin: "auto",
-        borderRadius: 20,
-        marginTop: 80
+        alignItems: "center",
 
+        paddingHorizontal: 18,
+        paddingVertical: 18,
+
+        marginBottom: 14,
+
+        backgroundColor: "white",
+
+        borderRadius: 22,
+
+        shadowColor: "#000",
+        shadowOpacity: 0.05,
+        shadowRadius: 12,
+        shadowOffset: {
+            width: 0,
+            height: 4,
+        },
+
+        elevation: 3,
     },
-    billingMenuBoxEntry: {
+
+    itemInfo: {
+        flex: 1,
+        marginRight: 16,
+    },
+
+    itemNameLabel: {
+        fontSize: 18,
+        fontWeight: "600",
+        color: "#2E2E2E",
+    },
+
+    itemPriceLabel: {
+        marginTop: 8,
+
+        fontSize: 16,
+        fontWeight: "700",
+
+        color: "#444",
+    },
+
+    /* ---------- Bill ---------- */
+
+    billCard: {
+        marginTop: 12,
+
+        padding: 22,
+
+        borderRadius: 22,
+
+        backgroundColor: "white",
+
+        shadowColor: "#000",
+        shadowOpacity: 0.05,
+        shadowRadius: 12,
+        shadowOffset: {
+            width: 0,
+            height: 4,
+        },
+
+        elevation: 3,
+    },
+
+    billTitle: {
+        fontSize: 20,
+        fontWeight: "700",
+
+        color: "#222",
+
+        marginBottom: 22,
+    },
+
+    billRow: {
         flexDirection: "row",
-        justifyContent: "space-between"
+        justifyContent: "space-between",
+
+        alignItems: "center",
+
+        marginBottom: 16,
     },
-    billingMenuBoxEntryLabel: {
-        // color: "red"
-        color: "#6b6d6f",
-        borderBottomWidth: 0.5
-        // textDecorationLine: "underline",
-        // textDecorationStyle: "dashed"
+
+    billLabel: {
+        fontSize: 15,
+        color: "#666",
     },
-    billingMenuBoxEntryPrice: {
+
+    billValue: {
+        fontSize: 16,
+        fontWeight: "600",
+        color: "#333",
     },
-    mainEntry: {
-        fontWeight: 800,
-        color: "#000",
-        marginTop: 10,
-        borderBottomWidth: 0
+
+    freeText: {
+        color: "#27AE60",
+        fontWeight: "700",
     },
-})
+
+    separator: {
+        height: 1,
+
+        backgroundColor: "#ECECEC",
+
+        marginVertical: 8,
+    },
+
+    totalLabel: {
+        fontSize: 19,
+        fontWeight: "700",
+
+        color: "#222",
+    },
+
+    totalValue: {
+        fontSize: 24,
+        fontWeight: "700",
+
+        color: "#111",
+    },
+
+    /* ---------- Bottom Bar ---------- */
+
+    bottomBar: {
+        position: "absolute",
+
+        left: 0,
+        right: 0,
+        bottom: 0,
+
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "center",
+
+        paddingHorizontal: 20,
+        paddingVertical: 16,
+
+        backgroundColor: "white",
+
+        borderTopLeftRadius: 24,
+        borderTopRightRadius: 24,
+
+        shadowColor: "#000",
+        shadowOpacity: 0.08,
+        shadowRadius: 15,
+        shadowOffset: {
+            width: 0,
+            height: -3,
+        },
+
+        elevation: 15,
+    },
+
+    bottomPriceLabel: {
+        fontSize: 13,
+        color: "#888",
+    },
+
+    bottomPrice: {
+        marginTop: 2,
+
+        fontSize: 24,
+        fontWeight: "700",
+
+        color: "#222",
+    },
+
+    placeOrderButton: {
+        flexDirection: "row",
+        alignItems: "center",
+
+        gap: 8,
+
+        paddingHorizontal: 24,
+        paddingVertical: 16,
+
+        borderRadius: 18,
+
+        backgroundColor: "#1F2937",
+    },
+
+    buttonText: {
+        color: "white",
+        fontSize: 16,
+        fontWeight: "700",
+    },
+
+});
